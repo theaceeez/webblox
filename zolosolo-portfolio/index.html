@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zolosolo · Game balancer, tester and concept designer</title>
+<meta name="description" content="zolosolo balances, tests and designs concepts for nine Roblox anime games with a combined community of over 70,000 members. Reach him on Discord at @zolosolo232.">
+<meta name="theme-color" content="#120c1a">
+<meta property="og:title" content="zolosolo · Game balancer, tester and concept designer">
+<meta property="og:description" content="Balance, playtesting, concept design and staff work for nine Roblox anime games.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C11 5 7 5 4 4.5v12c0 8 5.5 12 12 14.5 6.5-2.5 12-6.5 12-14.5v-12C25 5 21 5 16 2z' fill='%234c1d95' stroke='%23e9b949' stroke-width='2'/%3E%3Cpath d='M9 20l7-8 7 8' fill='none' stroke='%23ff3fb4' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/unifrakturcook-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* Decide before first paint whether the gate intro plays (once per visit). */
+(function (h) {
+  h.className += ' js';
+  try {
+    if (!sessionStorage.getItem('zs-gate')) h.className += ' gate-on';
+    sessionStorage.setItem('zs-gate', '1');
+  } catch (e) {}
+})(document.documentElement);
+</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="lily" viewBox="-50 -52 100 104"><path d="M0 6C2 24 -2 38 1 52" stroke="#5a2a4a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0 4Q-25.4 -10.6 -39.3 0.8M0 4Q-19.9 -20.1 -32.0 -1.9M0 4Q-9.7 -26.4 -18.7 -3.6M0 4Q9.7 -26.4 18.7 -3.6M0 4Q19.9 -20.1 32.0 -1.9M0 4Q25.4 -10.6 39.3 0.8" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M0 2Q-27.0 -23.3 -41.3 -26.7M0 2Q-19.3 -37.7 -29.6 -39.1M0 2Q-7.3 -46.7 -11.1 -46.9M0 2Q5.2 -47.3 8.0 -47.4M0 2Q17.6 -39.6 27.0 -40.7M0 2Q26.5 -24.7 40.6 -27.8" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".85"/><g fill="#ffd98a"><circle cx="-41.3" cy="-26.7" r="1.9"/><circle cx="-29.6" cy="-39.1" r="1.9"/><circle cx="-11.1" cy="-46.9" r="1.9"/><circle cx="8.0" cy="-47.4" r="1.9"/><circle cx="27.0" cy="-40.7" r="1.9"/><circle cx="40.6" cy="-27.8" r="1.9"/></g></symbol>
+    <radialGradient id="waxM" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#f04aa8"/><stop offset=".5" stop-color="#b3146f"/><stop offset="1" stop-color="#6d0b47"/></radialGradient>
+    <radialGradient id="waxG" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e6b445"/><stop offset="1" stop-color="#9a6614"/></radialGradient>
+    <symbol id="i-shield" viewBox="0 0 32 36"><path d="M16 2C11 5 7 5.5 3 5v12c0 9 6 14 13 17 7-3 13-8 13-17V5c-4 .5-8 0-13-3z" fill="#4c1d95" stroke="#e9b949" stroke-width="2"/><path d="M8.5 22l7.5-9 7.5 9" fill="none" stroke="#ff3fb4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18L2.5 7l5 4L12 4l4.5 7 5-4L20 18zM4 21h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 3l13 13M20 3L7 16M14.5 18.5l4-4M9.5 18.5l-4-4M17.5 17.5L20 20M6.5 17.5L4 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 3c-7 0-12 4-13 11l-2 6 4-4c6 0 10-5 11-13zM5 20l7-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M19 4c-6-1-12 3-12 10v2l-3 4M7 16c5 1 11-3 12-12M7 16l7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 13l9-9M17 4h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 12h10M18 12v4M21.5 12v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 5H6a2 2 0 00-2 2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11.5L21 3l-6.5 18-3-7.5zM11.5 13.5L21 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="wax" viewBox="0 0 100 100"><path d="M50 3c7 0 10 5 16 6 7 1 13-1 18 4s3 11 5 17c2 6 8 9 8 16s-6 10-8 16c-2 6 1 13-4 18s-12 3-18 5c-6 2-10 9-17 9s-11-6-17-8c-6-2-13 0-18-5s-3-12-5-18C8 57 2 53 2 46s6-10 8-16c2-6 0-13 5-18s12-2 18-4c6-2 10-5 17-5z"/></symbol>
+    <symbol id="i-torch" viewBox="0 0 40 90"><path d="M12 34h16l-4 40h-8z" fill="#2a1d1a"/><path d="M9 30h22v7H9z" fill="#4a3a36"/><path d="M14 74h12v10l-6 5-6-5z" fill="#1b1211"/></symbol>
+  </defs>
+</svg>
+
+<div class="gate" id="gate">
+  <div class="gate__door gate__door--l"></div>
+  <div class="gate__door gate__door--r"></div>
+  <svg class="gate__crest" viewBox="0 0 32 36" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
+  <button class="gate__skip" type="button">Skip intro</button>
+</div>
+<script>
+/* Gate intro: CSS-driven, any input skips it, removed when done. No library needed. */
+(function () {
+  var g = document.getElementById('gate'), h = document.documentElement, done = false;
+  if (!g) return;
+  if (!/\bgate-on\b/.test(h.className)) { g.parentNode.removeChild(g); return; }
+  function end() {
+    if (done) return; done = true;
+    h.className += ' gate-done';
+    if (g.parentNode) g.parentNode.removeChild(g);
+    ['keydown', 'wheel', 'touchstart', 'pointerdown'].forEach(function (t) { removeEventListener(t, skip, true); });
+  }
+  function skip() { if (done) return; g.className += ' is-skipped'; setTimeout(end, 160); }
+  ['keydown', 'wheel', 'touchstart', 'pointerdown'].forEach(function (t) { addEventListener(t, skip, { capture: true, passive: true }); });
+  g.addEventListener('animationend', function (e) { if (e.animationName === 'gate-out') end(); });
+  setTimeout(end, 1600);
+})();
+</script>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header__wall" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#gatehouse" aria-label="zolosolo, back to the gate">
+      <svg viewBox="0 0 32 36" width="26" height="30" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
+      <span>zolosolo</span>
+    </a>
+    <ul class="nav__list">
+      <li><a href="#hall"><span class="nav__room">Great Hall</span><span class="nav__plain">Stats</span></a></li>
+      <li><a href="#armory"><span class="nav__room">Armory</span><span class="nav__plain">Games</span></a></li>
+      <li><a href="#scroll"><span class="nav__room">Scroll</span><span class="nav__plain">Skills</span></a></li>
+      <li><a href="#raven"><span class="nav__room">Raven</span><span class="nav__plain">Contact</span></a></li>
+    </ul>
+  </nav>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+</header>
+
+<main id="main">
+
+  <!-- 1. THE GATE -->
+  <section class="hero" id="gatehouse" aria-labelledby="hero-name">
+    <div class="hero__sky" data-depth=".1" aria-hidden="true">
+      <img class="hero__banner" alt="" decoding="async" hidden>
+      <div class="hero__stars"></div>
+    </div>
+    <div class="hero__moon" data-depth=".16" aria-hidden="true"></div>
+    <svg class="hero__layer hero__far" data-depth=".22" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><path d="M0 300L0 147Q20 147 40 152T80 151T120 152T160 146T200 131T240 120T280 120T320 107T360 106T400 119T440 122T480 138T520 145T560 156T600 155T640 163T680 164T720 158T760 159T800 160T840 158T880 174T920 180T960 183T1000 183T1040 190T1080 178T1120 170T1160 159T1200 145T1240 139T1280 128T1320 133T1360 131T1400 141T1440 142T1480 132T1520 129T1560 124T1600 127L1600 300z" fill="#3d1c5e" opacity=".55"/><path d="M193 137v-34h-3v-8h5v5h4v-5h4v5h4v-5h5v8h-3v34z" fill="#3d1c5e" opacity=".7"/><path d="M513 151v-34h-3v-8h5v5h4v-5h4v5h4v-5h5v8h-3v34z" fill="#3d1c5e" opacity=".7"/><path d="M873 180v-34h-3v-8h5v5h4v-5h4v5h4v-5h5v8h-3v34z" fill="#3d1c5e" opacity=".7"/><path d="M1233 145v-34h-3v-8h5v5h4v-5h4v5h4v-5h5v8h-3v34z" fill="#3d1c5e" opacity=".7"/><path d="M1433 148v-34h-3v-8h5v5h4v-5h4v5h4v-5h5v8h-3v34z" fill="#3d1c5e" opacity=".7"/><path d="M0 300L0 206Q20 206 40 206T80 204T120 213T160 202T200 204T240 203T280 186T320 185T360 182T400 174T440 180T480 190T520 194T560 204T600 203T640 208T680 207T720 211T760 215T800 210T840 214T880 213T920 222T960 220T1000 227T1040 234T1080 233T1120 224T1160 213T1200 207T1240 199T1280 194T1320 197T1360 190T1400 200T1440 202T1480 193T1520 196T1560 195T1600 185L1600 300z" fill="#2b1446" opacity=".8"/></svg>
+    <div class="hero__haze" aria-hidden="true"></div>
+    <svg class="hero__layer hero__castle" data-depth=".5" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><linearGradient id="twr" x1="0" x2="1"><stop offset="0" stop-color="#33234f"/><stop offset=".35" stop-color="#21163a"/><stop offset="1" stop-color="#120b1d"/></linearGradient><linearGradient id="twrFar" x1="0" x2="1"><stop offset="0" stop-color="#45296b"/><stop offset="1" stop-color="#2a1746"/></linearGradient><linearGradient id="roof" x1="0" x2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset=".5" stop-color="#3a1b5c"/><stop offset="1" stop-color="#1c0f30"/></linearGradient><radialGradient id="gm"><stop offset="0" stop-color="#ff4fc0" stop-opacity=".55"/><stop offset="1" stop-color="#ff4fc0" stop-opacity="0"/></radialGradient><radialGradient id="gg"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient><radialGradient id="gateGlow" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#ff58c6" stop-opacity=".95"/><stop offset=".45" stop-color="#8a2be2" stop-opacity=".55"/><stop offset="1" stop-color="#1a0d2b" stop-opacity=".1"/></radialGradient></defs><g opacity=".9"><g fill="url(#twrFar)"><rect x="318" y="118" width="104" height="402"/><rect x="310" y="96" width="120" height="24"/><path d="M310 120h120l-8 12h-104z" opacity=".85"/><path d="M302 98L370.0 4L438 98z" fill="url(#roof)"/><path d="M370.0 4v-26" stroke="#1a1026" stroke-width="2.5"/><path class="flag" style="transform-origin:370.0px -16px" d="M370.0 -22l30 5-9 5 9 6-30 2z" fill="#e0349c"/></g><ellipse cx="370" cy="178" rx="20" ry="26" fill="url(#gm)"/><rect x="366" y="166" width="7" height="24" rx="3.5" class="wm"/><rect x="348" y="246" width="7" height="24" rx="3.5" fill="#0a0610"/><ellipse cx="384" cy="338" rx="20" ry="26" fill="url(#gg)"/><rect x="380" y="326" width="7" height="24" rx="3.5" class="wg"/><path d="M389 463h25" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M330 344h19" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M361 190h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M355 220h19" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M326 175h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M353 317h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M349 165h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M365 366h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><g fill="url(#twrFar)"><rect x="1178" y="98" width="104" height="422"/><rect x="1170" y="76" width="120" height="24"/><path d="M1170 100h120l-8 12h-104z" opacity=".85"/><path d="M1162 78L1230.0 -20L1298 78z" fill="url(#roof)"/><path d="M1230.0 -20v-26" stroke="#1a1026" stroke-width="2.5"/><path class="flag" style="transform-origin:1230.0px -40px" d="M1230.0 -46l30 5-9 5 9 6-30 2z" fill="#e0349c"/></g><ellipse cx="1232" cy="168" rx="20" ry="26" fill="url(#gg)"/><rect x="1228" y="156" width="7" height="24" rx="3.5" class="wg"/><ellipse cx="1210" cy="258" rx="20" ry="26" fill="url(#gm)"/><rect x="1206" y="246" width="7" height="24" rx="3.5" class="wm"/><rect x="1242" y="336" width="7" height="24" rx="3.5" fill="#0a0610"/><path d="M1252 254h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1210 329h22" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1206 156h20" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1234 335h19" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1229 190h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1207 415h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1192 161h14" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1203 329h24" stroke="#3a2a55" stroke-width="2" opacity=".5"/><g fill="url(#twrFar)"><rect x="96" y="258" width="86" height="262"/><rect x="88" y="236" width="102" height="24"/><path d="M88 260h102l-8 12h-86z" opacity=".85"/><path d="M80 238L139.0 166L198 238z" fill="url(#roof)"/><path d="M139.0 166v-26" stroke="#1a1026" stroke-width="2.5"/><path class="flag" style="transform-origin:139.0px 146px" d="M139.0 140l30 5-9 5 9 6-30 2z" fill="#e0349c"/></g><ellipse cx="140" cy="308" rx="20" ry="26" fill="url(#gm)"/><rect x="136" y="296" width="7" height="24" rx="3.5" class="wm"/><path d="M119 358h17" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M118 437h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M115 307h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M139 447h17" stroke="#3a2a55" stroke-width="2" opacity=".5"/><g fill="url(#twrFar)"><rect x="1420" y="236" width="86" height="284"/><rect x="1412" y="214" width="102" height="24"/><path d="M1412 238h102l-8 12h-86z" opacity=".85"/><path d="M1404 216L1463.0 140L1522 216z" fill="url(#roof)"/><path d="M1463.0 140v-26" stroke="#1a1026" stroke-width="2.5"/><path class="flag" style="transform-origin:1463.0px 120px" d="M1463.0 114l30 5-9 5 9 6-30 2z" fill="#e0349c"/></g><ellipse cx="1464" cy="290" rx="20" ry="26" fill="url(#gm)"/><rect x="1460" y="278" width="7" height="24" rx="3.5" class="wm"/><path d="M1454 462h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1475 300h26" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1429 354h14" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1468 412h26" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1468 469h20" stroke="#3a2a55" stroke-width="2" opacity=".5"/></g><g fill="#170f24"><rect x="-10" y="372" width="1620" height="148"/><rect x="-10" y="356" width="22" height="17"/><rect x="30" y="356" width="22" height="17"/><rect x="70" y="356" width="22" height="17"/><rect x="110" y="356" width="22" height="17"/><rect x="150" y="356" width="22" height="17"/><rect x="190" y="356" width="22" height="17"/><rect x="230" y="356" width="22" height="17"/><rect x="270" y="356" width="22" height="17"/><rect x="310" y="356" width="22" height="17"/><rect x="350" y="356" width="22" height="17"/><rect x="390" y="356" width="22" height="17"/><rect x="429" y="356" width="22" height="17"/><rect x="469" y="356" width="22" height="17"/><rect x="509" y="356" width="22" height="17"/><rect x="549" y="356" width="22" height="17"/><rect x="589" y="356" width="22" height="17"/><rect x="629" y="356" width="22" height="17"/><rect x="669" y="356" width="22" height="17"/><rect x="709" y="356" width="22" height="17"/><rect x="749" y="356" width="22" height="17"/><rect x="789" y="356" width="22" height="17"/><rect x="829" y="356" width="22" height="17"/><rect x="869" y="356" width="22" height="17"/><rect x="909" y="356" width="22" height="17"/><rect x="949" y="356" width="22" height="17"/><rect x="989" y="356" width="22" height="17"/><rect x="1029" y="356" width="22" height="17"/><rect x="1069" y="356" width="22" height="17"/><rect x="1109" y="356" width="22" height="17"/><rect x="1149" y="356" width="22" height="17"/><rect x="1188" y="356" width="22" height="17"/><rect x="1228" y="356" width="22" height="17"/><rect x="1268" y="356" width="22" height="17"/><rect x="1308" y="356" width="22" height="17"/><rect x="1348" y="356" width="22" height="17"/><rect x="1388" y="356" width="22" height="17"/><rect x="1428" y="356" width="22" height="17"/><rect x="1468" y="356" width="22" height="17"/><rect x="1508" y="356" width="22" height="17"/><rect x="1548" y="356" width="22" height="17"/><rect x="1588" y="356" width="22" height="17"/></g><path d="M-10 398H1610" stroke="#2c1f44" stroke-width="2" opacity=".7"/><path d="M1559 478h19" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1538 445h17" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M118 453h17" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1473 496h17" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M162 459h16" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M857 484h18" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M664 491h20" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M540 491h25" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1412 473h20" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1093 485h23" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M375 438h20" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1217 461h22" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1304 422h23" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M523 461h26" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M390 496h15" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M886 460h17" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M884 453h20" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1133 412h19" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1239 424h26" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M320 472h16" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M708 449h15" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1103 454h24" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M850 461h21" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M469 491h15" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1383 488h21" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1226 471h22" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M459 440h19" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M475 496h19" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M610 449h25" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M753 461h18" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M437 420h17" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M415 487h21" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M172 453h16" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M892 451h26" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M408 487h17" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1551 468h15" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1273 436h19" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M230 486h15" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1164 447h24" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M461 419h27" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1033 427h28" stroke="#34254e" stroke-width="2" opacity=".45"/><path d="M1439 428h14" stroke="#34254e" stroke-width="2" opacity=".45"/><rect x="40" y="420" width="7" height="24" rx="3.5" fill="#0a0610"/><ellipse cx="254" cy="432" rx="20" ry="26" fill="url(#gm)"/><rect x="250" y="420" width="7" height="24" rx="3.5" class="wm"/><rect x="480" y="420" width="7" height="24" rx="3.5" fill="#0a0610"/><rect x="1110" y="420" width="7" height="24" rx="3.5" fill="#0a0610"/><ellipse cx="1334" cy="432" rx="20" ry="26" fill="url(#gg)"/><rect x="1330" y="420" width="7" height="24" rx="3.5" class="wg"/><rect x="1540" y="420" width="7" height="24" rx="3.5" fill="#0a0610"/><g fill="url(#twr)"><rect x="196" y="322" width="92" height="198"/><rect x="188" y="300" width="108" height="24"/><path d="M188 324h108l-8 12h-92z" opacity=".85"/><rect x="188" y="284" width="20" height="17"/><rect x="232" y="284" width="20" height="17"/><rect x="276" y="284" width="20" height="17"/></g><ellipse cx="242" cy="382" rx="20" ry="26" fill="url(#gg)"/><rect x="238" y="370" width="7" height="24" rx="3.5" class="wg"/><path d="M237 368h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M229 442h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M247 457h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><g fill="url(#twr)"><rect x="1312" y="312" width="92" height="208"/><rect x="1304" y="290" width="108" height="24"/><path d="M1304 314h108l-8 12h-92z" opacity=".85"/><rect x="1304" y="274" width="20" height="17"/><rect x="1348" y="274" width="20" height="17"/><rect x="1392" y="274" width="20" height="17"/></g><ellipse cx="1358" cy="376" rx="20" ry="26" fill="url(#gm)"/><rect x="1354" y="364" width="7" height="24" rx="3.5" class="wm"/><path d="M1352 386h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1323 460h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1343 384h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1349 460h19" stroke="#3a2a55" stroke-width="2" opacity=".5"/><g fill="#150d21"><rect x="640" y="268" width="320" height="252"/><rect x="640" y="252" width="22" height="17"/><rect x="683" y="252" width="22" height="17"/><rect x="725" y="252" width="22" height="17"/><rect x="768" y="252" width="22" height="17"/><rect x="810" y="252" width="22" height="17"/><rect x="853" y="252" width="22" height="17"/><rect x="895" y="252" width="22" height="17"/><rect x="938" y="252" width="22" height="17"/></g><path d="M640 296H960" stroke="#2c1f44" stroke-width="2" opacity=".8"/><g fill="url(#twr)"><rect x="548" y="218" width="112" height="302"/><rect x="540" y="196" width="128" height="24"/><path d="M540 220h128l-8 12h-112z" opacity=".85"/><rect x="540" y="180" width="20" height="17"/><rect x="576" y="180" width="20" height="17"/><rect x="612" y="180" width="20" height="17"/><rect x="648" y="180" width="20" height="17"/></g><ellipse cx="604" cy="278" rx="20" ry="26" fill="url(#gm)"/><rect x="600" y="266" width="7" height="24" rx="3.5" class="wm"/><rect x="600" y="366" width="7" height="24" rx="3.5" fill="#0a0610"/><path d="M582 398h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M626 319h25" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M631 476h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M584 427h24" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M557 338h23" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M613 371h17" stroke="#3a2a55" stroke-width="2" opacity=".5"/><g fill="url(#twr)"><rect x="940" y="218" width="112" height="302"/><rect x="932" y="196" width="128" height="24"/><path d="M932 220h128l-8 12h-112z" opacity=".85"/><rect x="932" y="180" width="20" height="17"/><rect x="968" y="180" width="20" height="17"/><rect x="1004" y="180" width="20" height="17"/><rect x="1040" y="180" width="20" height="17"/></g><ellipse cx="996" cy="278" rx="20" ry="26" fill="url(#gm)"/><rect x="992" y="266" width="7" height="24" rx="3.5" class="wm"/><rect x="992" y="366" width="7" height="24" rx="3.5" fill="#0a0610"/><path d="M978 260h18" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M979 439h21" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M978 304h18" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M998 350h16" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M1010 381h26" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M988 392h19" stroke="#3a2a55" stroke-width="2" opacity=".5"/><path d="M736 520V408a64 64 0 0 1 128 0v112z" fill="#07040b"/><path class="gateglow" d="M744 520V410a56 56 0 0 1 112 0v110z" fill="url(#gateGlow)"/><path d="M752 352v54l-5 9M768 352v66l-5 9M784 352v66l-5 9M800 352v66l-5 9M816 352v66l-5 9M832 352v66l-5 9M848 352v54l-5 9M744 372h112M744 394h112" stroke="#07040b" stroke-width="5" fill="none"/><path d="M800 302l14 16-14 16-14-16z" fill="#e0349c"/><path d="M800 309l8 9-8 9-8-9z" fill="#ffd98a"/></svg>
+    <svg class="hero__layer hero__lilies" data-depth=".8" viewBox="0 0 1600 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><use href="#lily" x="-8" y="73" width="40" height="42" color="#ff3fb4" opacity="0.87"/><use href="#lily" x="37" y="75" width="37" height="39" color="#c2187b" opacity="0.82"/><use href="#lily" x="72" y="57" width="61" height="63" color="#ff3fb4" opacity="0.76"/><use href="#lily" x="134" y="52" width="60" height="62" color="#ff6ec7" opacity="0.99"/><use href="#lily" x="185" y="66" width="45" height="47" color="#e11d8f" opacity="0.93"/><use href="#lily" x="232" y="70" width="42" height="43" color="#c2187b" opacity="0.70"/><use href="#lily" x="278" y="73" width="45" height="47" color="#e11d8f" opacity="0.77"/><use href="#lily" x="315" y="74" width="37" height="38" color="#ff6ec7" opacity="0.75"/><use href="#lily" x="355" y="65" width="50" height="52" color="#e11d8f" opacity="1.00"/><use href="#lily" x="402" y="59" width="56" height="58" color="#ff6ec7" opacity="0.73"/><use href="#lily" x="463" y="67" width="46" height="48" color="#c2187b" opacity="0.96"/><use href="#lily" x="484" y="55" width="61" height="64" color="#ff3fb4" opacity="0.76"/><use href="#lily" x="530" y="73" width="45" height="47" color="#ff3fb4" opacity="0.71"/><use href="#lily" x="563" y="76" width="38" height="40" color="#ff3fb4" opacity="0.93"/><use href="#lily" x="617" y="70" width="43" height="45" color="#ff3fb4" opacity="0.72"/><use href="#lily" x="671" y="76" width="40" height="41" color="#ff3fb4" opacity="0.88"/><use href="#lily" x="815" y="70" width="44" height="46" color="#ff6ec7" opacity="0.95"/><use href="#lily" x="864" y="76" width="38" height="39" color="#e11d8f" opacity="0.79"/><use href="#lily" x="896" y="75" width="40" height="42" color="#e11d8f" opacity="0.75"/><use href="#lily" x="961" y="64" width="52" height="54" color="#ff6ec7" opacity="0.96"/><use href="#lily" x="1019" y="63" width="51" height="53" color="#ff3fb4" opacity="0.73"/><use href="#lily" x="1066" y="65" width="48" height="50" color="#ff6ec7" opacity="0.78"/><use href="#lily" x="1112" y="59" width="57" height="59" color="#c2187b" opacity="0.86"/><use href="#lily" x="1156" y="59" width="60" height="62" color="#e11d8f" opacity="0.77"/><use href="#lily" x="1212" y="68" width="50" height="52" color="#ff3fb4" opacity="0.78"/><use href="#lily" x="1250" y="53" width="60" height="62" color="#ff3fb4" opacity="0.72"/><use href="#lily" x="1294" y="67" width="46" height="47" color="#ff3fb4" opacity="0.75"/><use href="#lily" x="1358" y="71" width="44" height="46" color="#e11d8f" opacity="0.73"/><use href="#lily" x="1425" y="76" width="38" height="39" color="#c2187b" opacity="0.90"/><use href="#lily" x="1476" y="62" width="53" height="55" color="#e11d8f" opacity="0.88"/><use href="#lily" x="1525" y="55" width="60" height="62" color="#c2187b" opacity="0.91"/></svg>
+
+    <div class="pennon pennon--l" aria-hidden="true"><div class="pennon__cloth"><svg viewBox="0 0 100 104"><use href="#lily"/></svg></div></div>
+    <div class="pennon pennon--r" aria-hidden="true"><div class="pennon__cloth"><svg viewBox="0 0 100 104"><use href="#lily"/></svg></div></div>
+
+    <div class="hero__content">
+      <div class="crest">
+        <svg class="crest__arms" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".55" stop-color="#3b1578"/><stop offset="1" stop-color="#1d0b3d"/></linearGradient>
+            <clipPath id="shieldClip"><path d="M100 6C62 24 34 26 12 22v98c0 62 40 96 88 114 48-18 88-52 88-114V22c-22 4-50 2-88-16z"/></clipPath>
+          </defs>
+          <g clip-path="url(#shieldClip)">
+            <rect width="200" height="240" fill="url(#field)"/>
+            <path d="M-10 196L100 96l110 100v34L100 132-10 230z" fill="#e11d8f"/>
+            <path d="M-10 196L100 96l110 100" fill="none" stroke="#ffd98a" stroke-width="3"/>
+            <path d="M-10 230L100 132l110 98" fill="none" stroke="#ffd98a" stroke-width="3"/>
+            <text class="crest__initials" x="100" y="92" text-anchor="middle">ZS</text>
+          </g>
+        </svg>
+        <img class="crest__avatar" alt="zolosolo's avatar" width="200" height="240" decoding="async" hidden>
+        <svg class="crest__rim" viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".4" stop-color="#e9b949"/><stop offset="1" stop-color="#8a5a12"/></linearGradient></defs>
+          <path d="M100 6C62 24 34 26 12 22v98c0 62 40 96 88 114 48-18 88-52 88-114V22c-22 4-50 2-88-16z" fill="none" stroke="url(#rim)" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M100 19C66 34 42 36 24 34v86c0 52 34 82 76 99 42-17 76-47 76-99V34c-18 2-42 0-76-15z" fill="none" stroke="#1a0b33" stroke-opacity=".7" stroke-width="2"/>
+        </svg>
+      </div>
+      <h1 class="hero__name" id="hero-name">zolosolo</h1>
+      <p class="hero__tag">Game balancer, tester and concept designer for Roblox anime games</p>
+      <a class="cue" href="#hall">
+        <span>Enter the Keep</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-down"/></svg>
+      </a>
+    </div>
+
+    <div class="torch torch--l" aria-hidden="true"><span class="torch__glow"></span><span class="torch__flame"></span><svg viewBox="0 0 40 90"><use href="#i-torch"/></svg></div>
+    <div class="torch torch--r" aria-hidden="true"><span class="torch__glow"></span><span class="torch__flame"></span><svg viewBox="0 0 40 90"><use href="#i-torch"/></svg></div>
+    <div class="hero__rampart" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. THE GREAT HALL -->
+  <section class="room hall" id="hall" aria-labelledby="hall-title" tabindex="-1">
+    <div class="room__inner">
+      <div class="torch torch--l" aria-hidden="true"><span class="torch__glow"></span><span class="torch__flame"></span><svg viewBox="0 0 40 90"><use href="#i-torch"/></svg></div>
+      <div class="torch torch--r" aria-hidden="true"><span class="torch__glow"></span><span class="torch__flame"></span><svg viewBox="0 0 40 90"><use href="#i-torch"/></svg></div>
+      <header class="room__head" data-reveal>
+        <p class="eyebrow"><span>I</span> Stats</p>
+        <h2 id="hall-title">The Great Hall</h2>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#i-crown"/></svg></div>
+        <p class="lede">Nine Roblox anime games trust him with their balance, their test builds and their communities.</p>
+      </header>
+      <ul class="tally" id="tally"></ul>
+      <p class="fineprint" id="tally-note" data-reveal></p>
+    </div>
+  </section>
+
+  <!-- 3. THE ARMORY -->
+  <section class="room armory" id="armory" aria-labelledby="armory-title" tabindex="-1">
+    <div class="room__inner">
+      <header class="room__head" data-reveal>
+        <p class="eyebrow"><span>II</span> Experience</p>
+        <h2 id="armory-title">The Armory</h2>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#i-swords"/></svg></div>
+        <p class="lede">Every game he serves, largest community first. A gold seal marks the games where he leads balance.</p>
+      </header>
+      <ol class="cards" id="cards"></ol>
+      <noscript><p class="lede">The game list needs JavaScript. You can still reach zolosolo on Discord at @zolosolo232.</p></noscript>
+    </div>
+  </section>
+
+  <!-- 4. THE SCROLL -->
+  <section class="room skills" id="scroll" aria-labelledby="scroll-title" tabindex="-1">
+    <div class="room__inner">
+      <header class="room__head" data-reveal>
+        <p class="eyebrow"><span>III</span> Skills</p>
+        <h2 id="scroll-title">The Scroll</h2>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#i-quill"/></svg></div>
+      </header>
+      <div class="parch-scroll" id="parch-scroll">
+        <div class="parch-scroll__rod" aria-hidden="true"></div>
+        <div class="parch-scroll__mask">
+          <div class="parch-scroll__sheet">
+            <ul class="skill-list" id="skill-list"></ul>
+          </div>
+        </div>
+        <div class="parch-scroll__rod parch-scroll__rod--foot" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. THE RAVEN -->
+  <section class="room raven" id="raven" aria-labelledby="raven-title" tabindex="-1">
+    <div class="room__inner raven__inner">
+      <div class="raven__perch" aria-hidden="true">
+        <svg class="raven__bird" viewBox="0 0 260 230" focusable="false">
+          <g transform="translate(260 0) scale(-1 1)">
+            <path d="M52 196h166v34H52zM52 196h34v-22H52zM118 196h34v-22h-34zM184 196h34v-22h-34z" fill="#2b1e40"/>
+            <path d="M52 174h34M118 174h34M184 174h34M86 196h32M152 196h32" stroke="#4a3966" stroke-width="2"/>
+            <path d="M128 174l-4-32M150 174l2-28" stroke="#0b0710" stroke-width="5" stroke-linecap="round"/>
+            <path d="M112 174h22M142 174h22" stroke="#0b0710" stroke-width="4" stroke-linecap="round"/>
+            <path d="M74 52c10-20 40-28 62-14 30 18 50 52 66 82l34 58-40-22 6 34-34-36c-22 6-48 2-66-12-18-14-28-36-26-58-8-4-13-10-15-18l-45-2 42-16c3-4 8-4 16 4z" fill="#0b0710"/>
+            <path d="M120 78c22 14 40 40 52 70-24-8-46-28-56-52z" fill="#21163a"/>
+            <path d="M74 52c10-20 40-28 62-14" fill="none" stroke="#3d2a5c" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="92" cy="50" r="4.5" fill="#ff3fb4"/><circle cx="91" cy="49" r="1.5" fill="#fff"/>
+            <path d="M148 150l10 22 12-6-8-18z" fill="#e9dcc0"/><path d="M154 160l14-6" stroke="#e11d8f" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="raven__copy">
+        <header class="room__head room__head--left" data-reveal>
+          <p class="eyebrow"><span>IV</span> Contact</p>
+          <h2 id="raven-title">The Raven</h2>
+          <p class="lede">Need a balancer, a tester or a second opinion on a concept? Send word on Discord.</p>
+        </header>
+        <div class="raven__actions" data-reveal>
+          <a class="btn btn--primary" id="dm-link" href="https://discord.com/users/1515715060608143511" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>
+            <span>Message on Discord</span><span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <button class="btn btn--ghost" id="copy-btn" type="button">
+            <svg class="btn__icon-copy" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+            <svg class="btn__icon-done" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+            <span id="copy-label">Copy @zolosolo232</span>
+          </button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <svg viewBox="0 0 32 36" width="22" height="25" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
+  <p>zolosolo · <span id="footer-note"></span></p>
+</footer>
+
+<div class="torchlight" aria-hidden="true"></div>
+
+<script src="js/main.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>
